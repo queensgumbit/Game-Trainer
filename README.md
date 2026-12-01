@@ -23,8 +23,10 @@ PAGE_READWRITE selects readable and writable memory, s -d searches for a 4-byte 
 Enter g to resume the game, buy something, then pause the game again using Break. My credits changed to 9550, so I searched again:
 !address -f:PAGE_READWRITE -c:"s -d %1 %2 0n9550"
 I got these two results:
-00000094`64bebfb8  0000254e ...
-00007ff6`5b2dbe60  0000254e ...
+
+Address: 0x0000009464BEBFB8, Value: 9550
+Address: 0x00007FF65B2DBE60, Value: 9550
+
 The first column is the address and the second is the value in hex (0x254e is 9550).
 
 I changed my credits again, this time to 6550, and repeated the search:
@@ -37,10 +39,11 @@ Both addresses changed to the new value. To figure out which one to use, I check
 The first address was on the stack. The second belonged to opentyrian.exe itself (Usage: Image), so I used the second one.
 
 The important parts of the output were:
-Usage:           Image
-Base Address:    00007ff6`5b29f000
-Allocation Base: 00007ff6`5b210000
-Module Name:     opentyrian
+
+Usage: Image
+Base Address: 0x00007FF65B29F000
+Allocation Base: 0x00007FF65B210000
+Module Name: opentyrian
 
 
 5. Calculate the offset
