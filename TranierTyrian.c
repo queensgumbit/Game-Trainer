@@ -1,4 +1,3 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include <windows.h> //windopws api 
 #include <tlhelp32.h> //tool help api for enumarating processes
 #include <stdio.h>
